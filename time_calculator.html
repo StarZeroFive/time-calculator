@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Time Calculator</title>
+  <style>
+    body {
+      background-color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+    input {
+      padding: 8px;
+      margin: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Time Calculator</h1>
+    <label>Start Time: <input type="datetime-local" id="startTime"></label><br>
+    <label>End Time: <input type="datetime-local" id="endTime"></label><br>
+    <button onclick="calculateTimeDifference()">Calculate Difference</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    function calculateTimeDifference() {
+      const start = new Date(document.getElementById('startTime').value);
+      const end = new Date(document.getElementById('endTime').value);
+      const resultDiv = document.getElementById('result');
+
+      if (!start || !end || isNaN(start) || isNaN(end)) {
+        resultDiv.textContent = "Please enter valid dates and times.";
+        return;
+      }
+
+      const diffMs = end - start;
+      if (diffMs < 0) {
+        resultDiv.textContent = "End time must be after start time.";
+        return;
+      }
+
+      const seconds = Math.floor(diffMs / 1000);
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const remainingSeconds = seconds % 60;
+
+      resultDiv.textContent = `Difference: ${hours} hours, ${minutes} minutes, ${remainingSeconds} seconds`;
+    }
+  </script>
+</body>
+</html>
